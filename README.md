@@ -11,30 +11,30 @@ Postgres doesn't like columns that begin with numbers without switching to quote
 Download the latest CSV and import.
 
 ```sql
-COPY AllstarFull FROM '/path/to/AllstarFull.csv' DELIMITER ',' CSV;
-COPY Appearances FROM '/path/to/Appearances.csv' DELIMITER ',' CSV;
-COPY AwardsManagers FROM '/path/to/AwardsManagers.csv' DELIMITER ',' CSV;
-COPY AwardsPlayers FROM '/path/to/AwardsPlayers.csv' DELIMITER ',' CSV;
-COPY AwardsShareManagers FROM '/path/to/AwardsShareManagers.csv' DELIMITER ',' CSV;
-COPY AwardsSharePlayers FROM '/path/to/AwardsSharePlayers.csv' DELIMITER ',' CSV;
-COPY Batting FROM '/path/to/Batting.csv' DELIMITER ',' CSV;
-COPY BattingPost FROM '/path/to/BattingPost.csv' DELIMITER ',' CSV;
-COPY Fielding FROM '/path/to/Fielding.csv' DELIMITER ',' CSV;
-COPY FieldingOF FROM '/path/to/FieldingOF.csv' DELIMITER ',' CSV;
-COPY FieldingPost FROM '/path/to/FieldingPost.csv' DELIMITER ',' CSV;
-COPY HallOfFame FROM '/path/to/HallOfFame.csv' DELIMITER ',' CSV;
-COPY Managers FROM '/path/to/Managers.csv' DELIMITER ',' CSV;
-COPY ManagersHalf FROM '/path/to/ManagersHalf.csv' DELIMITER ',' CSV;
-COPY Master (playerID,birthYear,birthMonth,birthDay,birthCountry,birthState,birthCity,deathYear,deathMonth,deathDay,deathCountry,deathState,deathCity,nameFirst,nameLast,nameGiven,weight,height,bats,throws,debut,finalGame,retroID,bbrefID) FROM '/path/to/Master.csv' DELIMITER ',' CSV;
-COPY Pitching FROM '/path/to/Pitching.csv' DELIMITER ',' CSV;
-COPY PitchingPost FROM '/path/to/PitchingPost.csv' DELIMITER ',' CSV;
-COPY Salaries FROM '/path/to/Salaries.csv' DELIMITER ',' CSV;
-COPY Schools FROM '/path/to/Schools.csv' DELIMITER ',' CSV;
-COPY SchoolsPlayers FROM '/path/to/SchoolsPlayers.csv' DELIMITER ',' CSV;
-COPY SeriesPost FROM '/path/to/SeriesPost.csv' DELIMITER ',' CSV;
-COPY Teams FROM '/path/to/Teams.csv' DELIMITER ',' CSV;
-COPY TeamsFranchises FROM '/path/to/TeamsFranchises.csv' DELIMITER ',' CSV;
-COPY TeamsHalf FROM '/path/to/TeamsHalf.csv' DELIMITER ',' CSV;
+COPY AllstarFull FROM '/path/to/AllstarFull.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Appearances FROM '/path/to/Appearances.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsManagers FROM '/path/to/AwardsManagers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsPlayers FROM '/path/to/AwardsPlayers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsShareManagers FROM '/path/to/AwardsShareManagers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsSharePlayers FROM '/path/to/AwardsSharePlayers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Batting FROM '/path/to/Batting.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY BattingPost FROM '/path/to/BattingPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Fielding FROM '/path/to/Fielding.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY FieldingOF FROM '/path/to/FieldingOF.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY FieldingPost FROM '/path/to/FieldingPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY HallOfFame FROM '/path/to/HallOfFame.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Managers FROM '/path/to/Managers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY ManagersHalf FROM '/path/to/ManagersHalf.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Master (playerID,birthYear,birthMonth,birthDay,birthCountry,birthState,birthCity,deathYear,deathMonth,deathDay,deathCountry,deathState,deathCity,nameFirst,nameLast,nameGiven,weight,height,bats,throws,debut,finalGame,retroID,bbrefID) FROM '/path/to/Master.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Pitching FROM '/path/to/Pitching.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY PitchingPost FROM '/path/to/PitchingPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Salaries FROM '/path/to/Salaries.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Schools FROM '/path/to/Schools.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY SchoolsPlayers FROM '/path/to/SchoolsPlayers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY SeriesPost FROM '/path/to/SeriesPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Teams FROM '/path/to/Teams.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY TeamsFranchises FROM '/path/to/TeamsFranchises.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY TeamsHalf FROM '/path/to/TeamsHalf.csv' WITH CSV HEADER DELIMITER AS ',';
 ```
 
 ## Things To Do
