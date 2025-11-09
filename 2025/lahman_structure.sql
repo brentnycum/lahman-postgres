@@ -6,7 +6,7 @@ BEGIN TRANSACTION;
 -- Table: AllstarFull
 -- --------------------------------------------------------
 DROP TABLE IF EXISTS AllstarFull CASCADE;
-CREATE TABLE AllstarFull (
+CREATE TABLE allstarfull (
     allstarfull_id BIGSERIAL PRIMARY KEY,
     playerID varchar(10) NOT NULL,
     yearID int NOT NULL,
@@ -15,10 +15,9 @@ CREATE TABLE AllstarFull (
     teamID varchar(3) DEFAULT NULL,
     lgID varchar(3) DEFAULT NULL,
     GP int DEFAULT NULL,
-    startingPos int DEFAULT NULL,
-    UNIQUE(playerID, yearID, gameNum, gameID)
+    startingPos int DEFAULT NULL
+    -- REMOVE: , UNIQUE(playerID, yearID, gameNum, gameID)
 );
-
 -- --------------------------------------------------------
 -- Table: Appearances
 -- --------------------------------------------------------

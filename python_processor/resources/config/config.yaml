@@ -1,0 +1,24 @@
+# python_processor/resources/config/config.yaml
+project:
+  name: lahman_etl
+
+# CHANGE THIS LINE ONLY – absolute path to your Lahman CSV folder
+paths:
+  data_dir: /mnt/devdata/baseball_data/lahman_1871-2024u_csv
+
+  # All other paths are relative to data_dir
+  raw_csv_dir: .
+  clean_csv_dir: ./clean
+  schema_dir: ./schema
+  log_dir: ./logs
+
+database:
+  host: localhost
+  port: 5432
+  name: lahman_bbdb
+  user: postgres
+
+etl:
+  split_column: startingPos
+  max_cols_per_table:
+    AllstarFull.csv: 8
