@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate lahman_structure.sql with surrogate keys.
+NO TRAILING COMMA.
 """
 import os
 import yaml
@@ -20,6 +21,32 @@ TABLES = {
         ],
         "indexes": ["playerID", "yearID"]
     },
+    "Appearances": {
+    "columns": [
+        ("yearID", "int", "NOT NULL"),
+        ("teamID", "varchar(3)", "NOT NULL"),
+        ("playerID", "varchar(10)", "NOT NULL"),
+        ("G_all", "int", ""),
+        ("GS", "int", ""),
+        ("G_batting", "int", ""),
+        ("G_defense", "int", ""),
+        ("G_p", "int", ""),
+        ("G_c", "int", ""),
+        ("G_1b", "int", ""),
+        ("G_2b", "int", ""),
+        ("G_3b", "int", ""),
+        ("G_ss", "int", ""),
+        ("G_lf", "int", ""),
+        ("G_cf", "int", ""),
+        ("G_rf", "int", ""),
+        ("G_of", "int", ""),
+        ("G_dh", "int", ""),
+        ("G_ph", "int", ""),
+        ("G_pr", "int", ""),
+        ("lgID", "varchar(3)", ""),  # ← FIXED: varchar(3)
+        ],
+        "indexes": ["playerID", "yearID"]
+    }
     # Add more tables here
 }
 
@@ -41,8 +68,14 @@ def main():
             f.write(f"DROP TABLE IF EXISTS {t} CASCADE;\n")
             f.write(f"CREATE TABLE {t} (\n")
             f.write(f"    {pk} BIGSERIAL PRIMARY KEY,\n")
+
+            # Write columns, NO TRAILING COMMA
+            col_lines = []
             for col, typ, null in spec["columns"]:
-                f.write(f"    {col} {typ} {null}".strip() + ",\n")
+                line = f"    {col} {typ} {null}".strip()
+                col_lines.append(line)
+            f.write(",\n".join(col_lines) + "\n")  # ← NO COMMA AFTER LAST
+
             f.write(");\n\n")
 
             if "indexes" in spec:

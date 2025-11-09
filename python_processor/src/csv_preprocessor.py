@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-import argparse
+"""
+Preprocess Lahman CSVs: split ; values, trim columns.
+"""
 import csv
 import logging
+import os
 import sys
 from pathlib import Path
 from typing import List, Iterable
 import yaml
-import os
-
 
 def setup_logging(log_file: Path) -> logging.Logger:
     logger = logging.getLogger("preprocess")
@@ -22,13 +23,18 @@ def setup_logging(log_file: Path) -> logging.Logger:
     logger.addHandler(fh)
     return logger
 
-def load_config(cfg_path: Path) -> dict:
+def load_config() -> dict:
+    cfg_path = Path(os.getenv("LAHMAN_CONFIG"))
     return yaml.safe_load(cfg_path.read_text())
 
 def split_row(row: List[str], idx: int) -> Iterable[List[str]]:
-    if idx >= len(row): yield row[:]; return
+    if idx >= len(row):
+        yield row[:]
+        return
     val = row[idx].strip()
-    if not val or ';' not in val: yield row[:]; return
+    if not val or ';' not in val:
+        yield row[:]
+        return
     parts = [p.strip() for p in val.split(';') if p.strip()]
     base = row[:idx] + [''] * (len(row) - idx - 1)
     for p in parts:
@@ -56,21 +62,14 @@ def process_file(src: Path, dst: Path, max_cols: int, split_col: str, logger):
             else:
                 writer.writerow(row)
                 out_c += 1
-        logger.info("%s: %d → %d rows", src.name, in_c, out_c)
+        logger.info("%s: %d to %d rows", src.name, in_c, out_c)
 
 def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--config", type=Path, default=Path(__file__).parents[2] / "config.yaml")
-    args = parser.parse_args()
-
-    cfg = load_config(args.config)
-    p = cfg["paths"]
-    etl = cfg["etl"]
-
-    raw_dir = Path(p["raw_csv_dir"]).expanduser().resolve()
-    clean_dir = Path(p["clean_csv_dir"]).expanduser().resolve()
-    log_dir = Path(p["log_dir"]).expanduser().resolve()
-
+    cfg = load_config()
+    data_dir = Path(cfg["paths"]["data_dir"]).expanduser().resolve()
+    raw_dir = data_dir / cfg["paths"]["raw_csv_dir"]
+    clean_dir = data_dir / cfg["paths"]["clean_csv_dir"]
+    log_dir = data_dir / cfg["paths"]["log_dir"]
     clean_dir.mkdir(parents=True, exist_ok=True)
     logger = setup_logging(log_dir / "csv_preprocessor.log")
 
@@ -79,7 +78,7 @@ def main():
     logger.info("Clean: %s", clean_dir)
 
     csv_files = sorted(raw_dir.glob("*.csv"))
-    max_cols_map = etl.get("max_cols_per_table", {})
+    max_cols_map = cfg["etl"].get("max_cols_per_table", {})
 
     for src in csv_files:
         max_cols = max_cols_map.get(src.name)
@@ -87,18 +86,9 @@ def main():
             with src.open() as f:
                 max_cols = len(next(csv.reader(f)))
         dst = clean_dir / src.name
-        process_file(src, dst, max_cols, etl["split_column"], logger)
+        process_file(src, dst, max_cols, cfg["etl"]["split_column"], logger)
 
     logger.info("=== CSV Preprocess DONE ===")
 
-
-
-def main():
-    # ...
-    data_dir = Path(os.getenv("LAHMAN_DATA_DIR", ".")).expanduser().resolve()
-    cfg = load_config(Path(os.getenv("LAHMAN_CONFIG")))
-    p = cfg["paths"]
-
-    raw_dir = data_dir / p.get("raw_csv_dir", ".")
-    clean_dir = data_dir / p.get("clean_csv_dir", "./clean")
-    # ...
+if __name__ == "__main__":
+    main()

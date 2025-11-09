@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate import.sql with copy commands.
+Generate import.sql with \copy commands.
 """
 import csv
 import os
@@ -16,13 +16,13 @@ def main():
 
     with out_file.open("w") as f:
         f.write("-- Auto-generated \\copy commands\n")
-        f.write("\\set ON_ERROR_STOP on\n\n")
+        f.write("\\set ON_ERROR_STOP on\n\n")  # ← CRITICAL
         for csv_path in sorted(clean_dir.glob("*.csv")):
             table = csv_path.stem.lower()
             with csv_path.open() as cf:
                 header = next(csv.reader(cf))
                 cols = ", ".join(header)
-            path_str = str(csv_path)
+            path_str = str(csv_path).replace("'", "''")  # escape single quotes
             f.write(f"\\copy {table} ({cols}) FROM '{path_str}' WITH (FORMAT CSV, HEADER TRUE)\n")
     print(f"Generated: {out_file}")
 
