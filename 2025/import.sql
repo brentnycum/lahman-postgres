@@ -1,0 +1,31 @@
+BEGIN TRANSACTION;
+
+COPY AllstarFull FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/AllstarFull.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Appearances FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Appearances.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsManagers FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/AwardsManagers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsPlayers FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/AwardsPlayers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsShareManagers FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/AwardsShareManagers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY AwardsSharePlayers FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/AwardsSharePlayers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Batting FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Batting.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY BattingPost FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/BattingPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY CollegePlaying FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/CollegePlaying.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Fielding FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Fielding.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY FieldingOF FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/FieldingOF.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY FieldingOFsplit FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/FieldingOFsplit.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY FieldingPost FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/FieldingPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY HallOfFame FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/HallOfFame.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY HomeGames FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/HomeGames.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Managers FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Managers.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY ManagersHalf FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/ManagersHalf.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Parks FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Parks.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY People FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/People.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Pitching FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Pitching.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY PitchingPost FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/PitchingPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Salaries FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Salaries.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Schools FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Schools.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY SeriesPost FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/SeriesPost.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY Teams FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/Teams.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY TeamsFranchises FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/TeamsFranchises.csv' WITH CSV HEADER DELIMITER AS ',';
+COPY TeamsHalf FROM '/mnt/devdata/baseball_data/lahman_1871-2024u_csv/TeamsHalf.csv' WITH CSV HEADER DELIMITER AS ',';
+
+END TRANSACTION;
