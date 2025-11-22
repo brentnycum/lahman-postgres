@@ -46,6 +46,124 @@ TABLES = {
         ("lgID", "varchar(3)", ""),  # ← FIXED: varchar(3)
         ],
         "indexes": ["playerID", "yearID"]
+    },
+    "AwardsManagers": {
+        "columns":[
+        ("playerID", "varchar(30)", "NOT NULL"),
+        ("awardID", "varchar(125)", "NOT NULL"),
+        ("yearID", "int", "NOT NULL"),
+        ("lgID", "varchar(2)", "NOT NULL"),
+        ("tie", "varchar(1)", ""),
+        ("notes", "varchar(100)", "")
+    ],
+        "indexes": ["playerID", "yearID"]
+
+    },
+    "AwardsPlayers": {
+        "columns":[
+        ("playerID", "varchar(30)", "NOT NULL"),
+        ("awardID", "varchar(125)", "NOT NULL"),
+        ("yearID", "int", "NOT NULL"),
+        ("lgID", "varchar(2)", ""),
+        ("tie", "varchar(1)", ""),
+        ("notes", "varchar(100)", "")
+    ],
+        "indexes": ["playerID", "yearID"]
+
+    },
+    "AwardsShareManagers": {
+        "columns":[
+        ("awardID", "varchar(125)", "NOT NULL"),
+        ("yearID", "int", "NOT NULL"),
+        ("lgID", "varchar(2)", ""),
+        ("playerID", "varchar(30)", "NOT NULL"),
+        ("pointsWon", "int", "NOT NULL"),
+        ("pointsMax", "int", "NOT NULL"),
+        ("votesFirst", "int", "NOT NULL")
+
+    ],
+        "indexes": ["awardID", "yearID"]
+
+    },
+    "AwardsSharePlayers": {
+        "columns":[
+        ("awardID", "varchar(125)", "NOT NULL"),
+        ("yearID", "int", "NOT NULL"),
+        ("lgID", "varchar(2)", ""),
+        ("playerID", "varchar(30)", "NOT NULL"),
+        ("pointsWon", "int", "NOT NULL"),
+        ("pointsMax", "int", "NOT NULL"),
+        ("votesFirst", "int", "")
+
+    ],
+        "indexes": ["awardID", "yearID"]
+
+    },
+    "Batting": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("stint", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+
+            # League ID
+            ("lgID", "varchar(3)", ""),
+
+            # Batting Statistics (QUOTED 2B and 3B to avoid SQL parsing errors)
+            ("G", "int", ""),
+            ("G_batting", "int", ""),
+            ("AB", "int", ""),
+            ("R", "int", ""),
+            ("H", "int", ""),
+            ('"2B"', "int", ""),        # <-- FIX: Quoted
+            ('"3B"', "int", ""),        # <-- FIX: Quoted
+            ("HR", "int", ""),
+            ("RBI", "int", ""),
+            ("SB", "int", ""),
+            ("CS", "int", ""),
+            ("BB", "int", ""),
+            ("SO", "int", ""),
+            ("IBB", "int", ""),
+            ("HBP", "int", ""),
+            ("SH", "int", ""),
+            ("SF", "int", ""),
+            ("GIDP", "int", ""),
+            ("G_old", "int", "")
+        ],
+        "indexes": ["playerID", "yearID", "stint"]
+    },
+    "BattingPost": {
+        "columns":[
+            # Core Primary Key Components
+            ("yearID", "int", "NOT NULL"),
+            ("round", "varchar(20)", "NOT NULL"), # Postseason round identifier
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+
+            # League ID
+            ("lgID", "varchar(3)", ""),
+
+            # Batting Statistics (QUOTED 2B and 3B to avoid SQL parsing errors)
+            ("G", "int", ""),
+            ("AB", "int", ""),
+            ("R", "int", ""),
+            ("H", "int", ""),
+            ('"2B"', "int", ""),        # <-- Quoted
+            ('"3B"', "int", ""),        # <-- Quoted
+            ("HR", "int", ""),
+            ("RBI", "int", ""),
+            ("SB", "int", ""),
+            ("CS", "int", ""),
+            ("BB", "int", ""),
+            ("SO", "int", ""),
+            ("IBB", "int", ""),
+            ("HBP", "int", ""),
+            ("SH", "int", ""),
+            ("SF", "int", ""),
+            ("GIDP", "int", "")
+        ],
+        "indexes": ["playerID", "yearID", "round"]
     }
     # Add more tables here
 }
@@ -79,7 +197,13 @@ def main():
             f.write(");\n\n")
 
             if "indexes" in spec:
-                idx_name = f"idx_{t}_" + "_".join(spec["indexes"])
+                idx_name = f"idx_{t}_" + "_".join([c.strip('"') for c in spec["indexes"]])
+                # Note: PostgreSQL will implicitly quote columns in the INDEX definition
+                # if they were quoted in the table definition, but listing them without
+                # quotes in the python list works because they are not numeric.
+                # However, since we now have quotes in the source data, we should strip them
+                # for index naming clarity, but ensure the column list for CREATE INDEX uses
+                # the (potentially quoted) name.
                 cols = ", ".join(spec["indexes"])
                 f.write(f"CREATE INDEX {idx_name} ON {t} ({cols});\n\n")
 
