@@ -15,7 +15,7 @@ TABLES = {
             ("gameNum", "int", ""),
             ("gameID", "varchar(12)", ""),
             ("teamID", "varchar(3)", ""),
-            ("lgID", "varchar(3)", ""),
+            ("lgID", "varchar(3)", ""), # <-- FIXED to varchar(3)
             ("GP", "int", ""),
             ("startingPos", "int", ""),
         ],
@@ -52,7 +52,7 @@ TABLES = {
         ("playerID", "varchar(30)", "NOT NULL"),
         ("awardID", "varchar(125)", "NOT NULL"),
         ("yearID", "int", "NOT NULL"),
-        ("lgID", "varchar(2)", "NOT NULL"),
+        ("lgID", "varchar(3)", "NOT NULL"), # <-- FIXED to varchar(3)
         ("tie", "varchar(1)", ""),
         ("notes", "varchar(100)", "")
     ],
@@ -64,7 +64,7 @@ TABLES = {
         ("playerID", "varchar(30)", "NOT NULL"),
         ("awardID", "varchar(125)", "NOT NULL"),
         ("yearID", "int", "NOT NULL"),
-        ("lgID", "varchar(2)", ""),
+        ("lgID", "varchar(3)", ""), # <-- FIXED to varchar(3)
         ("tie", "varchar(1)", ""),
         ("notes", "varchar(100)", "")
     ],
@@ -75,7 +75,7 @@ TABLES = {
         "columns":[
         ("awardID", "varchar(125)", "NOT NULL"),
         ("yearID", "int", "NOT NULL"),
-        ("lgID", "varchar(2)", ""),
+        ("lgID", "varchar(3)", ""), # <-- FIXED to varchar(3)
         ("playerID", "varchar(30)", "NOT NULL"),
         ("pointsWon", "int", "NOT NULL"),
         ("pointsMax", "int", "NOT NULL"),
@@ -89,7 +89,7 @@ TABLES = {
         "columns":[
         ("awardID", "varchar(125)", "NOT NULL"),
         ("yearID", "int", "NOT NULL"),
-        ("lgID", "varchar(2)", ""),
+        ("lgID", "varchar(3)", ""), # <-- FIXED to varchar(3)
         ("playerID", "varchar(30)", "NOT NULL"),
         ("pointsWon", "int", "NOT NULL"),
         ("pointsMax", "int", "NOT NULL"),
@@ -108,7 +108,7 @@ TABLES = {
             ("teamID", "varchar(3)", "NOT NULL"),
 
             # League ID
-            ("lgID", "varchar(3)", ""),
+            ("lgID", "varchar(3)", ""), # <-- Already varchar(3)
 
             # Batting Statistics (QUOTED 2B and 3B to avoid SQL parsing errors)
             ("G", "int", ""),
@@ -142,7 +142,7 @@ TABLES = {
             ("teamID", "varchar(3)", "NOT NULL"),
 
             # League ID
-            ("lgID", "varchar(3)", ""),
+            ("lgID", "varchar(3)", ""), # <-- Already varchar(3)
 
             # Batting Statistics (QUOTED 2B and 3B to avoid SQL parsing errors)
             ("G", "int", ""),
@@ -164,6 +164,132 @@ TABLES = {
             ("GIDP", "int", "")
         ],
         "indexes": ["playerID", "yearID", "round"]
+    },
+    "CollegePlaying": {
+        "columns":[
+        ("playerID", "varchar(30)", "NOT NULL"),
+        ("schoolID", "varchar(25)", "NOT NULL"),
+        ("yearID", "int", ""),
+
+    ],
+        "indexes": ["playerID", "yearID"]
+
+    },
+    "Fielding": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("stint", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            
+            # Additional Key/Grouping columns
+            ("lgID", "varchar(3)", ""), # <-- Already varchar(3)
+            ("POS", "varchar(2)", "NOT NULL"), # Position played (e.g., '1B', 'P', 'SS')
+            
+            # Fielding Statistics
+            ("G", "int", ""),
+            ("GS", "int", ""),
+            ("InnOuts", "int", ""), # Innings played (measured in outs)
+            ("PO", "int", ""),      # Putouts
+            ("A", "int", ""),       # Assists
+            ("E", "int", ""),       # Errors
+            ("DP", "int", ""),      # Double Plays
+            ("PB", "int", ""),      # Passed Balls (Catcher only)
+            ("WP", "int", ""),      # Wild Pitches (Pitcher only)
+            ("SB", "int", ""),      # Stolen Bases allowed
+            ("CS", "int", ""),      # Caught Stealing
+            ("ZR", "int", ""),      # Zone Rating
+        ],
+        # Fielding is typically indexed by player, year, stint, and position
+        "indexes": ["playerID", "yearID", "stint", "POS"]
+    },
+    "FieldingOF": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("stint", "int", "NOT NULL"),
+            ("Glf", "int", ""),
+            ("Gcf", "int", ""),
+            ("Grf", "int", "")
+
+      
+        ],
+        "indexes": ["playerID", "yearID", "stint"]
+    },
+    "FieldingOFSplit": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("stint", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            
+            # Additional Key/Grouping columns
+            ("lgID", "varchar(3)", ""), 
+            ("POS", "varchar(2)", "NOT NULL"), # Position ('LF', 'CF', 'RF')
+            
+            # Fielding Statistics
+            ("G", "int", ""),
+            ("GS", "int", ""),
+            ("InnOuts", "int", ""), 
+            ("PO", "int", ""),      
+            ("A", "int", ""),       
+            ("E", "int", ""),       
+            ("DP", "int", ""),      
+            ("PB", "int", ""),      
+            ("WP", "int", ""),      
+            ("SB", "int", ""),      
+            ("CS", "int", ""),      
+            ("ZR", "int", ""),      
+        ],
+        "indexes": ["playerID", "yearID", "stint", "POS"]
+    },
+    "FieldingPost": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            ("lgID", "varchar(3)", ""),
+            ("round", "varchar(20)", "NOT NULL"), # Postseason round identifier
+            
+            # Additional Key/Grouping columns
+            ("POS", "varchar(2)", "NOT NULL"), # Position played (e.g., '1B', 'P', 'SS')
+            
+            # Fielding Statistics
+            ("G", "int", ""),
+            ("GS", "int", ""),
+            ("InnOuts", "int", ""), # Innings played (measured in outs)
+            ("PO", "int", ""),      # Putouts
+            ("A", "int", ""),       # Assists
+            ("E", "int", ""),       # Errors
+            ("DP", "int", ""),      # Double Plays
+            ("TP", "int", ""),      # Triple Plays (Postseason specific)
+            ("PB", "int", ""),      # Passed Balls (Catcher only)
+            ("SB", "int", ""),      # Stolen Bases allowed
+            ("CS", "int", ""),      # Caught Stealing
+        ],
+        # Fielding is typically indexed by player, year, round, and position
+        "indexes": ["playerID", "yearID", "round", "POS"]
+    },
+    "HallOfFame": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("votedBy", "varchar(60)", "NOT NULL"), # Voting body (e.g., BBWAA, Veterans)
+            
+            # Voting results
+            ("ballots", "int", ""),      # Total ballots cast
+            ("needed", "int", ""),       # Votes needed for induction
+            ("votes", "int", ""),        # Actual votes received
+            ("inducted", "varchar(1)", ""),  # 'Y' if inducted
+            ("category", "varchar(20)", ""), # Category (e.g., Player, Manager)
+            ("needed_note", "varchar(130)", ""), # Note on needed votes (e.g., 75%)
+        ],
+        "indexes": ["playerID", "yearID"]
     }
     # Add more tables here
 }
