@@ -367,8 +367,40 @@ TABLES = {
         ],
         # Index on the primary identifier
         "indexes": ["parkkey"]
+    },
+    "People": {
+        "columns": [
+            ("ID", "int", "NOT NULL"),
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("birthYear", "int", ""),
+            ("birthMonth", "int", ""),
+            ("birthDay", "int", ""),
+            ("birthCity", "varchar(50)", ""),
+            
+            ("birthCountry", "varchar(50)", ""),
+            ("birthState", "varchar(50)", ""),
+            
+            ("deathYear", "int", ""),
+            ("deathMonth", "int", ""),
+            ("deathDay", "int", ""),
+            ("deathCountry", "varchar(50)", ""),
+            ("deathState", "varchar(50)", ""),
+            ("deathCity", "varchar(50)", ""),
+            ("nameFirst", "varchar(100)", ""),
+            ("nameLast", "varchar(100)", ""),
+            ("nameGiven", "varchar(255)", ""),
+            ("weight", "int", ""),
+            ("height", "int", ""),
+            ("bats", "varchar(1)", ""),
+            ("throws", "varchar(1)", ""),
+            ("debut", "date", ""),
+            ("bbrefID", "varchar(10)", ""),
+            ("finalGame", "date", ""),
+            ("retroID", "varchar(10)", "")
+            
+        ],
+        "indexes": ["playerID"]
     }
-    # Add more tables here
 }
 
 def main():
