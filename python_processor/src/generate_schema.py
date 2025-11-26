@@ -25,7 +25,8 @@ TABLES = {
     "columns": [
         ("yearID", "int", "NOT NULL"),
         ("teamID", "varchar(3)", "NOT NULL"),
-        ("playerID", "varchar(10)", "NOT NULL"),
+        ("lgID", "varchar(3)", ""),  # ← FIXED: varchar(3)
+        ("playerID", "varchar(25)", "NOT NULL"),
         ("G_all", "int", ""),
         ("GS", "int", ""),
         ("G_batting", "int", ""),
@@ -43,7 +44,7 @@ TABLES = {
         ("G_dh", "int", ""),
         ("G_ph", "int", ""),
         ("G_pr", "int", ""),
-        ("lgID", "varchar(3)", ""),  # ← FIXED: varchar(3)
+
         ],
         "indexes": ["playerID", "yearID"]
     },
@@ -287,9 +288,85 @@ TABLES = {
             ("votes", "int", ""),        # Actual votes received
             ("inducted", "varchar(1)", ""),  # 'Y' if inducted
             ("category", "varchar(20)", ""), # Category (e.g., Player, Manager)
-            ("needed_note", "varchar(130)", ""), # Note on needed votes (e.g., 75%)
+            ("needed_note", "varchar(130)", ""), # <-- UPDATED: Width set to 130
         ],
         "indexes": ["playerID", "yearID"]
+    },
+    "HomeGames": {
+        "columns":[
+            # Core Primary Key Components
+            ("yearkey", "int", "NOT NULL"),
+            ("leaguekey", "varchar(3)", "NOT NULL"), 
+            ("teamkey", "varchar(3)", "NOT NULL"), 
+            ("parkkey", "varchar(30)", "NOT NULL"), # Identifier for the stadium
+
+            # Span and Game counts
+            ("spanfirst", "date", "NOT NULL"), # First date of games in this span
+            ("spanlast", "date", "NOT NULL"),  # Last date of games in this span
+            ("games", "int", "NOT NULL"),      # Number of games played
+            ("openings", "int", "NOT NULL"),   # Number of ticket openings/dates
+            ("attendance", "int", "NOT NULL"), # Total attendance for the span
+        ],
+        # Composite index on the key components
+        "indexes": ["yearkey", "leaguekey", "teamkey", "parkkey"]
+    },
+    "Managers": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            
+            # !!! FIX APPLIED HERE: Moved lgID before inseason to match CSV order !!!
+            ("lgID", "varchar(3)", ""),           # League ID (up to 3 characters)
+            ("inseason", "int", "NOT NULL"), # Stint number (1, 2, 3...)
+
+            ("G", "int", ""),           # Games managed
+            ("W", "int", ""),           # Wins
+            ("L", "int", ""),           # Losses
+            ("rank", "int", ""),        # Team's rank in the league
+            ("plyrMgr", "varchar(1)", "") # Player manager flag ('Y' or null)
+        ],
+        # Composite index for core key
+        "indexes": ["playerID", "yearID", "inseason"]
+    },
+    "ManagersHalf": {
+        "columns":[
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            ("lgID", "varchar(3)", ""),  
+            ("inseason", "int", ""),            # Stint number
+            ("half", "int", "NOT NULL"),        # Half of the season (1 or 2)
+            ("G", "int", ""),                   # Games managed in the half
+            ("W", "int", ""),                   # Wins
+            ("L", "int", ""),                   # Losses
+            ("rank", "int", ""),                # Team's rank in the half
+            
+            
+            # Performance Data
+            
+        ],
+        # Composite index for core key
+        "indexes": ["playerID", "yearID", "half"]
+    },
+    "Parks": {
+        "columns":[
+            ("ID", "int", "NOT NULL"),
+            # Core Primary Key Components
+            ("parkalias", "varchar(255)", ""), # <-- Allows NULL
+            ("parkkey", "varchar(30)", "NOT NULL"),
+            
+            # Park Information
+            ("parkname", "varchar(255)", "NOT NULL"),
+            
+            ("city", "varchar(100)", "NOT NULL"),
+            ("state", "varchar(100)", ""), # <-- Allows NULL
+            ("country", "varchar(100)", "NOT NULL"),
+        ],
+        # Index on the primary identifier
+        "indexes": ["parkkey"]
     }
     # Add more tables here
 }
