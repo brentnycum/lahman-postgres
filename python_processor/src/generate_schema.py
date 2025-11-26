@@ -400,6 +400,226 @@ TABLES = {
             
         ],
         "indexes": ["playerID"]
+    },
+    "Pitching": {
+        "columns": [
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("stint", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            ("lgID", "varchar(3)", ""),
+            ("W", "int", ""),
+            ("L", "int", ""),
+            ("G", "int", ""),
+            ("GS", "int", ""),
+            ("CG", "int", ""),
+            ("SHO", "int", ""),
+            ("SV", "int", ""),
+            ("IPouts", "int", ""),
+            ("H", "int", ""),
+            ("ER", "int", ""),
+            ("HR", "int", ""),
+            ("BB", "int", ""),
+            ("SO", "int", ""),
+            ("BAOpp", "real", ""), # Batting Average Against (Using 'real' for floating point)
+            ("ERA", "real", ""),     # Earned Run Average (Using 'real' for floating point)
+            ("IBB", "int", ""),
+            ("WP", "int", ""),
+            ("HBP", "int", ""),
+            ("BK", "int", ""),
+            ("BFP", "int", ""),
+            ("GF", "int", ""),
+            ("R", "int", ""),
+            ("SH", "int", ""),
+            ("SF", "int", ""),
+            ("GIDP", "int", "")
+        ],
+        "indexes": ["playerID", "yearID", "stint"]
+    },
+    "PitchingPost": {
+        "columns": [
+            # Core Primary Key Components
+            ("playerID", "varchar(30)", "NOT NULL"),
+            ("yearID", "int", "NOT NULL"),
+            ("round", "varchar(20)", "NOT NULL"), # Postseason round identifier
+            ("teamID", "varchar(3)", "NOT NULL"),
+            
+            # League ID
+            ("lgID", "varchar(3)", ""), 
+            
+            # Pitching Statistics (Non-nullable or generally non-nullable stats)
+            ("W", "int", ""),
+            ("L", "int", ""),
+            ("G", "int", ""),
+            ("GS", "int", ""),
+            ("CG", "int", ""),
+            ("SHO", "int", ""),
+            ("SV", "int", ""),
+            ("IPouts", "int", ""),
+            ("H", "int", ""),
+            ("ER", "int", ""),
+            ("HR", "int", ""),
+            ("BB", "int", ""),
+            ("SO", "int", ""),
+            
+            # Nullable Pitching Statistics (as requested)
+            ("BAOpp", "real", ""),     # Batting Average Against (Using 'real' for floating point)
+            ("ERA", "real", ""),       # Earned Run Average (Using 'real' for floating point)
+            ("IBB", "int", ""),
+            ("WP", "int", ""),
+            ("HBP", "int", ""),
+            ("BK", "int", ""),
+            ("BFP", "int", ""),
+            ("GF", "int", ""),
+            ("R", "int", ""),
+            ("SH", "int", ""),
+            ("SF", "int", ""),
+            ("GIDP", "int", "")
+        ],
+        "indexes": ["playerID", "yearID", "round"]
+    },
+    "Salaries": {
+        "columns": [
+            # Core Primary Key Components
+            ("yearID", "int", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            ("lgID", "varchar(3)", "NOT NULL"), 
+            ("playerID", "varchar(30)", "NOT NULL"),
+            
+            # Salary Data
+            ("salary", "bigint", "NOT NULL") # Salary is a large integer (or bigint)
+        ],
+        "indexes": ["yearID", "teamID", "playerID"]
+    },
+    "Schools": {
+        "columns": [
+            # Core Primary Key Component
+            ("schoolID", "varchar(25)", "NOT NULL"), # Identifier for the school
+            
+            # School Information
+            ("name_full", "varchar(255)", "NOT NULL"), 
+            ("city", "varchar(100)", "NOT NULL"),
+            ("state", "varchar(100)", ""), # State can be nullable (for international schools)
+            ("country", "varchar(100)", "NOT NULL")
+        ],
+        "indexes": ["schoolID"]
+    },
+    "SeriesPost": {
+        "columns": [
+            # Core Primary Key Components
+            ("yearID", "int", "NOT NULL"),
+            ("round", "varchar(50)", "NOT NULL"), # Identifier for the series round (e.g., 'WS', 'LCS')
+            
+            # Team Information
+            ("teamIDwinner", "varchar(3)", "NOT NULL"),
+            ("lgIDwinner", "varchar(3)", ""),
+            ("teamIDloser", "varchar(3)", "NOT NULL"),
+            ("lgIDloser", "varchar(3)", ""),
+            
+            # Series Results
+            ("wins", "int", ""),
+            ("losses", "int", ""),
+            ("ties", "int", "")
+        ],
+        "indexes": ["yearID", "round"]
+    },
+    "Teams": {
+        "columns": [
+            # Core Primary Key Components
+            ("yearID", "int", "NOT NULL"),
+            ("lgID", "varchar(3)", "NOT NULL"),
+            ("teamID", "varchar(3)", "NOT NULL"),
+            
+            # Team Identifiers and Placeholders
+            ("franchID", "varchar(3)", ""),
+            ("divID", "varchar(1)", ""),
+            
+            # Standings/Record
+            ("Rank", "int", ""),
+            ("G", "int", ""),
+            ("Ghome", "int", ""),
+            ("W", "int", ""),
+            ("L", "int", ""),
+            ("DivWin", "varchar(1)", ""),
+            ("WCWin", "varchar(1)", ""),
+            ("LgWin", "varchar(1)", ""),
+            ("WSWin", "varchar(1)", ""),
+            
+            # Batting Statistics (QUOTED 2B and 3B to avoid SQL parsing errors)
+            ("R", "int", ""),
+            ("AB", "int", ""),
+            ("H", "int", ""),
+            ('"2B"', "int", ""),        
+            ('"3B"', "int", ""),        
+            ("HR", "int", ""),
+            ("BB", "int", ""),
+            ("SO", "int", ""),
+            ("SB", "int", ""),
+            ("CS", "int", ""),
+            ("HBP", "int", ""),
+            ("SF", "int", ""),
+            
+            # Pitching/Defense Statistics
+            ("RA", "int", ""),
+            ("ER", "int", ""),
+            ("ERA", "real", ""), # Using 'real' for floating point
+            ("CG", "int", ""),
+            ("SHO", "int", ""),
+            ("SV", "int", ""),
+            ("IPouts", "int", ""),
+            ("HA", "int", ""),
+            ("HRA", "int", ""),
+            ("BBA", "int", ""),
+            ("SOA", "int", ""),
+            ("E", "int", ""),
+            ("DP", "int", ""),
+            ("FP", "real", ""), # Fielding Percentage (Using 'real' for floating point)
+            
+            # Descriptive/Reference Columns
+            ("name", "varchar(100)", ""),
+            ("park", "varchar(255)", ""),
+            ("attendance", "bigint", ""), # Attendance can be a large number
+            ("BPF", "int", ""),
+            ("PPF", "int", ""),
+            
+            # IDs for other reference systems
+            ("teamIDBR", "varchar(3)", ""),
+            ("teamIDlahman45", "varchar(3)", ""),
+            ("teamIDretro", "varchar(3)", "")
+        ],
+        "indexes": ["yearID", "lgID", "teamID"]
+    },
+    "TeamsFranchises": {
+        "columns": [
+            # Core Primary Key Component
+            ("franchID", "varchar(3)", "NOT NULL"), # Unique franchise identifier (e.g., BOS)
+            
+            # Franchise Information
+            ("franchName", "varchar(50)", "NOT NULL"), 
+            
+            # Status and Association
+            ("active", "varchar(3)", ""), # 'Y' if franchise is currently active
+            ("NAassoc", "varchar(3)", "")  # National Association Association
+        ],
+        "indexes": ["franchID"]
+    },
+    "TeamsHalf": {
+        "columns": [
+            # Core Primary Key Components
+            ("yearID", "int", "NOT NULL"),
+            ("lgID", "varchar(3)", "NOT NULL"), 
+            ("teamID", "varchar(3)", "NOT NULL"),
+            ("Half", "int", "NOT NULL"),     # 1 for first half, 2 for second half
+            
+            # Standings/Record
+            ("divID", "varchar(1)", ""),
+            ("DivWin", "varchar(1)", ""),
+            ("Rank", "int", ""),
+            ("G", "int", ""),
+            ("W", "int", ""),
+            ("L", "int", "")
+        ],
+        "indexes": ["yearID", "lgID", "teamID", "Half"]
     }
 }
 
