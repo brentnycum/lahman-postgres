@@ -1,16 +1,22 @@
-#!/usr/bin/env python3
-"""
-Generate import.sql with \\copy commands.
 
-This script now imports the column definitions from generate_schema.py
-to ensure the list of columns provided to the \copy command matches
-the target PostgreSQL table definition and excludes the surrogate key.
-"""
+
+
 import csv
 import os
 import yaml
 from pathlib import Path
 from typing import List
+
+
+r"""
+    Generate import.sql with \copy commands.
+
+    This script now imports the column definitions from generate_schema.py
+    to ensure the list of columns provided to the \copy command matches
+    the target PostgreSQL table definition and excludes the surrogate key.
+"""
+
+
 
 # Import the column definitions from the schema generation script
 # NOTE: This assumes generate_schema.py is accessible via the path

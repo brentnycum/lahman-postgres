@@ -100,40 +100,35 @@ TABLES = {
         "indexes": ["awardID", "yearID"]
 
     },
-    "Batting": {
+"Batting": {
         "columns":[
-            # Core Primary Key Components
-            ("playerID", "varchar(30)", "NOT NULL"),
-            ("yearID", "int", "NOT NULL"),
-            ("stint", "int", "NOT NULL"),
-            ("teamID", "varchar(3)", "NOT NULL"),
-
-            # League ID
-            ("lgID", "varchar(3)", ""), # <-- Already varchar(3)
-
-            # Batting Statistics (QUOTED 2B and 3B to avoid SQL parsing errors)
-            ("G", "int", ""),
-            ("G_batting", "int", ""),
-            ("AB", "int", ""),
-            ("R", "int", ""),
-            ("H", "int", ""),
-            ('"2B"', "int", ""),        # <-- FIX: Quoted
-            ('"3B"', "int", ""),        # <-- FIX: Quoted
-            ("HR", "int", ""),
-            ("RBI", "int", ""),
-            ("SB", "int", ""),
-            ("CS", "int", ""),
-            ("BB", "int", ""),
-            ("SO", "int", ""),
-            ("IBB", "int", ""),
-            ("HBP", "int", ""),
-            ("SH", "int", ""),
-            ("SF", "int", ""),
-            ("GIDP", "int", ""),
-            ("G_old", "int", "")
+            ("playerID", "varchar(30)", "NOT NULL"), # 1
+            ("yearID", "int", "NOT NULL"),           # 2
+            ("stint", "int", "NOT NULL"),            # 3
+            ("teamID", "varchar(3)", "NOT NULL"),    # 4
+            ("lgID", "varchar(3)", ""),              # 5
+            ("G", "int", ""),                        # 6
+            ("AB", "int", ""),                       # 7
+            ("R", "int", ""),                        # 8
+            ("H", "int", ""),                        # 9
+            ('"2B"', "int", ""),                     # 10
+            ('"3B"', "int", ""),                     # 11
+            ("HR", "int", ""),                       # 12
+            ("RBI", "int", ""),                      # 13
+            ("SB", "int", ""),                       # 14
+            ("CS", "int", ""),                       # 15
+            ("BB", "int", ""),                       # 16
+            ("SO", "int", ""),                       # 17
+            ("IBB", "int", ""),                      # 18
+            ("HBP", "int", ""),                      # 19
+            ("SH", "int", ""),                       # 20
+            ("SF", "int", ""),                       # 21
+            ("GIDP", "int", "")                      # 22
         ],
         "indexes": ["playerID", "yearID", "stint"]
     },
+
+
     "BattingPost": {
         "columns":[
             # Core Primary Key Components

@@ -4,7 +4,7 @@ project:
 
 # CHANGE THIS LINE ONLY – absolute path to your Lahman CSV folder
 paths:
-  data_dir: /mnt/devdata/baseball_data/lahman_1871-2024u_csv
+  data_dir: /mnt/devdata/baseball_data/lahman_1871-2025_csv
 
   # All other paths are relative to data_dir
   raw_csv_dir: .
