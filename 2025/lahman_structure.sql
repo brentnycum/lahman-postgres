@@ -1,617 +1,565 @@
--- Modified by: Brent Nycum
--- Updated with surrogate keys by: Grok (xAI)
-BEGIN TRANSACTION;
+-- Auto-generated schema with surrogate keys
+BEGIN;
 
--- --------------------------------------------------------
--- Table: AllstarFull
--- --------------------------------------------------------
-DROP TABLE IF EXISTS AllstarFull CASCADE;
+DROP TABLE IF EXISTS allstarfull CASCADE;
 CREATE TABLE allstarfull (
     allstarfull_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    gameNum int DEFAULT NULL,
-    gameID varchar(12) DEFAULT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(3) DEFAULT NULL,
-    GP int DEFAULT NULL,
-    startingPos int DEFAULT NULL
-    -- REMOVE: , UNIQUE(playerID, yearID, gameNum, gameID)
+playerID varchar(10) NOT NULL,
+yearID int NOT NULL,
+gameNum int,
+gameID varchar(12),
+teamID varchar(3),
+lgID varchar(3),
+GP int,
+startingPos int
 );
--- --------------------------------------------------------
--- Table: Appearances
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Appearances CASCADE;
-CREATE TABLE Appearances (
+
+CREATE INDEX idx_allstarfull_playerID_yearID ON allstarfull (playerID, yearID);
+
+DROP TABLE IF EXISTS appearances CASCADE;
+CREATE TABLE appearances (
     appearances_id BIGSERIAL PRIMARY KEY,
-    yearID int NOT NULL,
-    teamID varchar(3) NOT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    playerID varchar(10) NOT NULL,
-    G_all int DEFAULT NULL,
-    GS int DEFAULT NULL,
-    G_batting int DEFAULT NULL,
-    G_defense int DEFAULT NULL,
-    G_p int DEFAULT NULL,
-    G_c int DEFAULT NULL,
-    G_1b int DEFAULT NULL,
-    G_2b int DEFAULT NULL,
-    G_3b int DEFAULT NULL,
-    G_ss int DEFAULT NULL,
-    G_lf int DEFAULT NULL,
-    G_cf int DEFAULT NULL,
-    G_rf int DEFAULT NULL,
-    G_of int DEFAULT NULL,
-    G_dh int DEFAULT NULL,
-    G_ph int DEFAULT NULL,
-    G_pr int DEFAULT NULL,
-    UNIQUE(yearID, teamID, playerID)
+yearID int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+playerID varchar(25) NOT NULL,
+G_all int,
+GS int,
+G_batting int,
+G_defense int,
+G_p int,
+G_c int,
+G_1b int,
+G_2b int,
+G_3b int,
+G_ss int,
+G_lf int,
+G_cf int,
+G_rf int,
+G_of int,
+G_dh int,
+G_ph int,
+G_pr int
 );
 
--- --------------------------------------------------------
--- Table: AwardsManagers
--- --------------------------------------------------------
-DROP TABLE IF EXISTS AwardsManagers CASCADE;
-CREATE TABLE AwardsManagers (
+CREATE INDEX idx_appearances_playerID_yearID ON appearances (playerID, yearID);
+
+DROP TABLE IF EXISTS awardsmanagers CASCADE;
+CREATE TABLE awardsmanagers (
     awardsmanagers_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    awardID varchar(25) NOT NULL,
-    yearID int NOT NULL,
-    lgID varchar(2) NOT NULL,
-    tie varchar(1) DEFAULT NULL,
-    notes varchar(100) DEFAULT NULL,
-    UNIQUE(yearID, awardID, lgID, playerID)
+playerID varchar(30) NOT NULL,
+awardID varchar(125) NOT NULL,
+yearID int NOT NULL,
+lgID varchar(3) NOT NULL,
+tie varchar(1),
+notes varchar(100)
 );
 
--- --------------------------------------------------------
--- Table: AwardsPlayers
--- --------------------------------------------------------
-DROP TABLE IF EXISTS AwardsPlayers CASCADE;
-CREATE TABLE AwardsPlayers (
+CREATE INDEX idx_awardsmanagers_playerID_yearID ON awardsmanagers (playerID, yearID);
+
+DROP TABLE IF EXISTS awardsplayers CASCADE;
+CREATE TABLE awardsplayers (
     awardsplayers_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    awardID varchar(255) NOT NULL,
-    yearID int NOT NULL,
-    lgID varchar(2) NOT NULL,
-    tie varchar(1) DEFAULT NULL,
-    notes varchar(100) DEFAULT NULL,
-    UNIQUE(yearID, awardID, lgID, playerID)
+playerID varchar(30) NOT NULL,
+awardID varchar(125) NOT NULL,
+yearID int NOT NULL,
+lgID varchar(3),
+tie varchar(1),
+notes varchar(100)
 );
 
--- --------------------------------------------------------
--- Table: AwardsShareManagers
--- --------------------------------------------------------
-DROP TABLE IF EXISTS AwardsShareManagers CASCADE;
-CREATE TABLE AwardsShareManagers (
+CREATE INDEX idx_awardsplayers_playerID_yearID ON awardsplayers (playerID, yearID);
+
+DROP TABLE IF EXISTS awardssharemanagers CASCADE;
+CREATE TABLE awardssharemanagers (
     awardssharemanagers_id BIGSERIAL PRIMARY KEY,
-    awardID varchar(25) NOT NULL,
-    yearID int NOT NULL,
-    lgID varchar(2) NOT NULL,
-    playerID varchar(10) NOT NULL,
-    pointsWon int DEFAULT NULL,
-    pointsMax int DEFAULT NULL,
-    votesFirst int DEFAULT NULL,
-    UNIQUE(awardID, yearID, lgID, playerID)
+awardID varchar(125) NOT NULL,
+yearID int NOT NULL,
+lgID varchar(3),
+playerID varchar(30) NOT NULL,
+pointsWon int NOT NULL,
+pointsMax int NOT NULL,
+votesFirst int NOT NULL
 );
 
--- --------------------------------------------------------
--- Table: AwardsSharePlayers
--- --------------------------------------------------------
-DROP TABLE IF EXISTS AwardsSharePlayers CASCADE;
-CREATE TABLE AwardsSharePlayers (
+CREATE INDEX idx_awardssharemanagers_awardID_yearID ON awardssharemanagers (awardID, yearID);
+
+DROP TABLE IF EXISTS awardsshareplayers CASCADE;
+CREATE TABLE awardsshareplayers (
     awardsshareplayers_id BIGSERIAL PRIMARY KEY,
-    awardID varchar(25) NOT NULL,
-    yearID int NOT NULL,
-    lgID varchar(2) NOT NULL,
-    playerID varchar(10) NOT NULL,
-    pointsWon double precision DEFAULT NULL,
-    pointsMax int DEFAULT NULL,
-    votesFirst double precision DEFAULT NULL,
-    UNIQUE(awardID, yearID, lgID, playerID)
+awardID varchar(125) NOT NULL,
+yearID int NOT NULL,
+lgID varchar(3),
+playerID varchar(30) NOT NULL,
+pointsWon int NOT NULL,
+pointsMax int NOT NULL,
+votesFirst int
 );
 
--- --------------------------------------------------------
--- Table: Batting
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Batting CASCADE;
-CREATE TABLE Batting (
+CREATE INDEX idx_awardsshareplayers_awardID_yearID ON awardsshareplayers (awardID, yearID);
+
+DROP TABLE IF EXISTS batting CASCADE;
+CREATE TABLE batting (
     batting_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    stint int NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    G int DEFAULT NULL,
-    AB int DEFAULT NULL,
-    R int DEFAULT NULL,
-    H int DEFAULT NULL,
-    H2B int DEFAULT NULL,
-    H3B int DEFAULT NULL,
-    HR int DEFAULT NULL,
-    RBI int DEFAULT NULL,
-    SB int DEFAULT NULL,
-    CS int DEFAULT NULL,
-    BB int DEFAULT NULL,
-    SO int DEFAULT NULL,
-    IBB int DEFAULT NULL,
-    HBP int DEFAULT NULL,
-    SH int DEFAULT NULL,
-    SF int DEFAULT NULL,
-    GIDP int DEFAULT NULL,
-    UNIQUE(playerID, yearID, stint)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+stint int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+G int,
+AB int,
+R int,
+H int,
+"2B" int,
+"3B" int,
+HR int,
+RBI int,
+SB int,
+CS int,
+BB int,
+SO int,
+IBB int,
+HBP int,
+SH int,
+SF int,
+GIDP int
 );
 
--- --------------------------------------------------------
--- Table: BattingPost
--- --------------------------------------------------------
-DROP TABLE IF EXISTS BattingPost CASCADE;
-CREATE TABLE BattingPost (
+CREATE INDEX idx_batting_playerID_yearID_stint ON batting (playerID, yearID, stint);
+
+DROP TABLE IF EXISTS battingpost CASCADE;
+CREATE TABLE battingpost (
     battingpost_id BIGSERIAL PRIMARY KEY,
-    yearID int NOT NULL,
-    round varchar(10) NOT NULL,
-    playerID varchar(10) NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    G int DEFAULT NULL,
-    AB int DEFAULT NULL,
-    R int DEFAULT NULL,
-    H int DEFAULT NULL,
-    H2B int DEFAULT NULL,
-    H3B int DEFAULT NULL,
-    HR int DEFAULT NULL,
-    RBI int DEFAULT NULL,
-    SB int DEFAULT NULL,
-    CS int DEFAULT NULL,
-    BB int DEFAULT NULL,
-    SO int DEFAULT NULL,
-    IBB int DEFAULT NULL,
-    HBP int DEFAULT NULL,
-    SH int DEFAULT NULL,
-    SF int DEFAULT NULL,
-    GIDP int DEFAULT NULL,
-    UNIQUE(yearID, round, playerID)
+yearID int NOT NULL,
+round varchar(20) NOT NULL,
+playerID varchar(30) NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+G int,
+AB int,
+R int,
+H int,
+"2B" int,
+"3B" int,
+HR int,
+RBI int,
+SB int,
+CS int,
+BB int,
+SO int,
+IBB int,
+HBP int,
+SH int,
+SF int,
+GIDP int
 );
 
--- --------------------------------------------------------
--- Table: CollegePlaying
--- --------------------------------------------------------
-DROP TABLE IF EXISTS CollegePlaying CASCADE;
-CREATE TABLE CollegePlaying (
+CREATE INDEX idx_battingpost_playerID_yearID_round ON battingpost (playerID, yearID, round);
+
+DROP TABLE IF EXISTS collegeplaying CASCADE;
+CREATE TABLE collegeplaying (
     collegeplaying_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    schoolID varchar(15) NOT NULL,
-    yearID int NOT NULL,
-    UNIQUE(playerID, schoolID, yearID)
+playerID varchar(30) NOT NULL,
+schoolID varchar(25) NOT NULL,
+yearID int
 );
 
--- --------------------------------------------------------
--- Table: Fielding
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Fielding CASCADE;
-CREATE TABLE Fielding (
+CREATE INDEX idx_collegeplaying_playerID_yearID ON collegeplaying (playerID, yearID);
+
+DROP TABLE IF EXISTS fielding CASCADE;
+CREATE TABLE fielding (
     fielding_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    stint int NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    POS varchar(2) NOT NULL,
-    G int DEFAULT NULL,
-    GS int DEFAULT NULL,
-    InnOuts int DEFAULT NULL,
-    PO int DEFAULT NULL,
-    A int DEFAULT NULL,
-    E int DEFAULT NULL,
-    DP int DEFAULT NULL,
-    PB int DEFAULT NULL,
-    WP int DEFAULT NULL,
-    SB int DEFAULT NULL,
-    CS int DEFAULT NULL,
-    ZR double precision DEFAULT NULL,
-    UNIQUE(playerID, yearID, stint, POS)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+stint int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+POS varchar(2) NOT NULL,
+G int,
+GS int,
+InnOuts int,
+PO int,
+A int,
+E int,
+DP int,
+PB int,
+WP int,
+SB int,
+CS int,
+ZR int
 );
 
--- --------------------------------------------------------
--- Table: FieldingOF
--- --------------------------------------------------------
-DROP TABLE IF EXISTS FieldingOF CASCADE;
-CREATE TABLE FieldingOF (
+CREATE INDEX idx_fielding_playerID_yearID_stint_POS ON fielding (playerID, yearID, stint, POS);
+
+DROP TABLE IF EXISTS fieldingof CASCADE;
+CREATE TABLE fieldingof (
     fieldingof_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    stint int NOT NULL,
-    Glf int DEFAULT NULL,
-    Gcf int DEFAULT NULL,
-    Grf int DEFAULT NULL,
-    UNIQUE(playerID, yearID, stint)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+stint int NOT NULL,
+Glf int,
+Gcf int,
+Grf int
 );
 
--- --------------------------------------------------------
--- Table: FieldingOFsplit
--- --------------------------------------------------------
-DROP TABLE IF EXISTS FieldingOFsplit CASCADE;
-CREATE TABLE FieldingOFsplit (
+CREATE INDEX idx_fieldingof_playerID_yearID_stint ON fieldingof (playerID, yearID, stint);
+
+DROP TABLE IF EXISTS fieldingofsplit CASCADE;
+CREATE TABLE fieldingofsplit (
     fieldingofsplit_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    stint int NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    POS varchar(2) NOT NULL,
-    G int DEFAULT NULL,
-    GS int DEFAULT NULL,
-    InnOuts int DEFAULT NULL,
-    PO int DEFAULT NULL,
-    A int DEFAULT NULL,
-    E int DEFAULT NULL,
-    DP int DEFAULT NULL,
-    PB int DEFAULT NULL,
-    WP int DEFAULT NULL,
-    SB int DEFAULT NULL,
-    CS int DEFAULT NULL,
-    ZR double precision DEFAULT NULL,
-    UNIQUE(playerID, yearID, stint, POS)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+stint int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+POS varchar(2) NOT NULL,
+G int,
+GS int,
+InnOuts int,
+PO int,
+A int,
+E int,
+DP int,
+PB int,
+WP int,
+SB int,
+CS int,
+ZR int
 );
 
--- --------------------------------------------------------
--- Table: FieldingPost
--- --------------------------------------------------------
-DROP TABLE IF EXISTS FieldingPost CASCADE;
-CREATE TABLE FieldingPost (
+CREATE INDEX idx_fieldingofsplit_playerID_yearID_stint_POS ON fieldingofsplit (playerID, yearID, stint, POS);
+
+DROP TABLE IF EXISTS fieldingpost CASCADE;
+CREATE TABLE fieldingpost (
     fieldingpost_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    round varchar(10) NOT NULL,
-    POS varchar(2) NOT NULL,
-    G int DEFAULT NULL,
-    GS int DEFAULT NULL,
-    InnOuts int DEFAULT NULL,
-    PO int DEFAULT NULL,
-    A int DEFAULT NULL,
-    E int DEFAULT NULL,
-    DP int DEFAULT NULL,
-    TP int DEFAULT NULL,
-    PB int DEFAULT NULL,
-    SB int DEFAULT NULL,
-    CS int DEFAULT NULL,
-    UNIQUE(playerID, yearID, round, POS)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+round varchar(20) NOT NULL,
+POS varchar(2) NOT NULL,
+G int,
+GS int,
+InnOuts int,
+PO int,
+A int,
+E int,
+DP int,
+TP int,
+PB int,
+SB int,
+CS int
 );
 
--- --------------------------------------------------------
--- Table: HallOfFame
--- --------------------------------------------------------
-DROP TABLE IF EXISTS HallOfFame CASCADE;
-CREATE TABLE HallOfFame (
+CREATE INDEX idx_fieldingpost_playerID_yearID_round_POS ON fieldingpost (playerID, yearID, round, POS);
+
+DROP TABLE IF EXISTS halloffame CASCADE;
+CREATE TABLE halloffame (
     halloffame_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearid int NOT NULL,
-    votedBy varchar(64) NOT NULL DEFAULT '',
-    ballots int DEFAULT NULL,
-    needed int DEFAULT NULL,
-    votes int DEFAULT NULL,
-    inducted varchar(1) DEFAULT NULL,
-    category varchar(20) DEFAULT NULL,
-    needed_note varchar(20) DEFAULT NULL,
-    UNIQUE(playerID, yearid, votedBy)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+votedBy varchar(60) NOT NULL,
+ballots int,
+needed int,
+votes int,
+inducted varchar(1),
+category varchar(20),
+needed_note varchar(130)
 );
 
--- --------------------------------------------------------
--- Table: HomeGames
--- --------------------------------------------------------
-DROP TABLE IF EXISTS HomeGames CASCADE;
-CREATE TABLE HomeGames (
+CREATE INDEX idx_halloffame_playerID_yearID ON halloffame (playerID, yearID);
+
+DROP TABLE IF EXISTS homegames CASCADE;
+CREATE TABLE homegames (
     homegames_id BIGSERIAL PRIMARY KEY,
-    year int NOT NULL,
-    league varchar(64) DEFAULT NULL,
-    team varchar(10) DEFAULT NULL,
-    park varchar(10) DEFAULT NULL,
-    span_first date DEFAULT NULL,
-    span_last date DEFAULT NULL,
-    games int DEFAULT NULL,
-    openings int DEFAULT NULL,
-    attendance int DEFAULT NULL,
-    UNIQUE(year, league, team, park)
+yearkey int NOT NULL,
+leaguekey varchar(3) NOT NULL,
+teamkey varchar(3) NOT NULL,
+parkkey varchar(30) NOT NULL,
+spanfirst date NOT NULL,
+spanlast date NOT NULL,
+games int NOT NULL,
+openings int NOT NULL,
+attendance int NOT NULL
 );
 
--- --------------------------------------------------------
--- Table: Managers
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Managers CASCADE;
-CREATE TABLE Managers (
+CREATE INDEX idx_homegames_yearkey_leaguekey_teamkey_parkkey ON homegames (yearkey, leaguekey, teamkey, parkkey);
+
+DROP TABLE IF EXISTS managers CASCADE;
+CREATE TABLE managers (
     managers_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) DEFAULT NULL,
-    yearID int NOT NULL,
-    teamID varchar(3) NOT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    inseason int NOT NULL,
-    G int DEFAULT NULL,
-    W int DEFAULT NULL,
-    L int DEFAULT NULL,
-    rank int DEFAULT NULL,
-    plyrMgr varchar(1) DEFAULT NULL,
-    UNIQUE(yearID, teamID, inseason)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+inseason int NOT NULL,
+G int,
+W int,
+L int,
+rank int,
+plyrMgr varchar(1)
 );
 
--- --------------------------------------------------------
--- Table: ManagersHalf
--- --------------------------------------------------------
-DROP TABLE IF EXISTS ManagersHalf CASCADE;
-CREATE TABLE ManagersHalf (
+CREATE INDEX idx_managers_playerID_yearID_inseason ON managers (playerID, yearID, inseason);
+
+DROP TABLE IF EXISTS managershalf CASCADE;
+CREATE TABLE managershalf (
     managershalf_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    teamID varchar(3) NOT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    inseason int DEFAULT NULL,
-    half int NOT NULL,
-    G int DEFAULT NULL,
-    W int DEFAULT NULL,
-    L int DEFAULT NULL,
-    rank int DEFAULT NULL,
-    UNIQUE(yearID, teamID, playerID, half)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+inseason int,
+half int NOT NULL,
+G int,
+W int,
+L int,
+rank int
 );
 
--- --------------------------------------------------------
--- Table: Parks
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Parks CASCADE;
-CREATE TABLE Parks (
+CREATE INDEX idx_managershalf_playerID_yearID_half ON managershalf (playerID, yearID, half);
+
+DROP TABLE IF EXISTS parks CASCADE;
+CREATE TABLE parks (
     parks_id BIGSERIAL PRIMARY KEY,
-    park varchar(50) NOT NULL,
-    park_name varchar(100) DEFAULT NULL,
-    park_alias varchar(100) DEFAULT NULL,
-    city varchar(50) DEFAULT NULL,
-    state varchar(50) DEFAULT NULL,
-    country varchar(50) DEFAULT NULL,
-    UNIQUE(park)
+ID int NOT NULL,
+parkalias varchar(255),
+parkkey varchar(30) NOT NULL,
+parkname varchar(255) NOT NULL,
+city varchar(100) NOT NULL,
+state varchar(100),
+country varchar(100) NOT NULL
 );
 
--- --------------------------------------------------------
--- Table: People
--- --------------------------------------------------------
-DROP TABLE IF EXISTS People CASCADE;
-CREATE TABLE People (
+CREATE INDEX idx_parks_parkkey ON parks (parkkey);
+
+DROP TABLE IF EXISTS people CASCADE;
+CREATE TABLE people (
     people_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    birthYear int DEFAULT NULL,
-    birthMonth int DEFAULT NULL,
-    birthDay int DEFAULT NULL,
-    birthCountry varchar(50) DEFAULT NULL,
-    birthState varchar(50) DEFAULT NULL,
-    birthCity varchar(50) DEFAULT NULL,
-    deathYear int DEFAULT NULL,
-    deathMonth int DEFAULT NULL,
-    deathDay int DEFAULT NULL,
-    deathCountry varchar(50) DEFAULT NULL,
-    deathState varchar(50) DEFAULT NULL,
-    deathCity varchar(50) DEFAULT NULL,
-    nameFirst varchar(50) DEFAULT NULL,
-    nameLast varchar(50) DEFAULT NULL,
-    nameGiven varchar(255) DEFAULT NULL,
-    weight int DEFAULT NULL,
-    height double precision DEFAULT NULL,
-    bats varchar(1) DEFAULT NULL,
-    throws varchar(1) DEFAULT NULL,
-    debut varchar(10) DEFAULT NULL,
-    finalGame varchar(10) DEFAULT NULL,
-    retroID varchar(9) DEFAULT NULL,
-    bbrefID varchar(9) DEFAULT NULL,
-    UNIQUE(playerID)
+ID int NOT NULL,
+playerID varchar(30) NOT NULL,
+birthYear int,
+birthMonth int,
+birthDay int,
+birthCity varchar(50),
+birthCountry varchar(50),
+birthState varchar(50),
+deathYear int,
+deathMonth int,
+deathDay int,
+deathCountry varchar(50),
+deathState varchar(50),
+deathCity varchar(50),
+nameFirst varchar(100),
+nameLast varchar(100),
+nameGiven varchar(255),
+weight int,
+height int,
+bats varchar(1),
+throws varchar(1),
+debut date,
+bbrefID varchar(10),
+finalGame date,
+retroID varchar(10)
 );
 
--- --------------------------------------------------------
--- Table: Pitching
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Pitching CASCADE;
-CREATE TABLE Pitching (
+CREATE INDEX idx_people_playerID ON people (playerID);
+
+DROP TABLE IF EXISTS pitching CASCADE;
+CREATE TABLE pitching (
     pitching_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    stint int NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    W int DEFAULT NULL,
-    L int DEFAULT NULL,
-    G int DEFAULT NULL,
-    GS int DEFAULT NULL,
-    CG int DEFAULT NULL,
-    SHO int DEFAULT NULL,
-    SV int DEFAULT NULL,
-    IPouts int DEFAULT NULL,
-    H int DEFAULT NULL,
-    ER int DEFAULT NULL,
-    HR int DEFAULT NULL,
-    BB int DEFAULT NULL,
-    SO int DEFAULT NULL,
-    BAOpp double precision DEFAULT NULL,
-    ERA double precision DEFAULT NULL,
-    IBB int DEFAULT NULL,
-    WP int DEFAULT NULL,
-    HBP int DEFAULT NULL,
-    BK int DEFAULT NULL,
-    BFP int DEFAULT NULL,
-    GF int DEFAULT NULL,
-    R int DEFAULT NULL,
-    SH int DEFAULT NULL,
-    SF int DEFAULT NULL,
-    GIDP int DEFAULT NULL,
-    UNIQUE(playerID, yearID, stint)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+stint int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+W int,
+L int,
+G int,
+GS int,
+CG int,
+SHO int,
+SV int,
+IPouts int,
+H int,
+ER int,
+HR int,
+BB int,
+SO int,
+BAOpp real,
+ERA real,
+IBB int,
+WP int,
+HBP int,
+BK int,
+BFP int,
+GF int,
+R int,
+SH int,
+SF int,
+GIDP int
 );
 
--- --------------------------------------------------------
--- Table: PitchingPost
--- --------------------------------------------------------
-DROP TABLE IF EXISTS PitchingPost CASCADE;
-CREATE TABLE PitchingPost (
+CREATE INDEX idx_pitching_playerID_yearID_stint ON pitching (playerID, yearID, stint);
+
+DROP TABLE IF EXISTS pitchingpost CASCADE;
+CREATE TABLE pitchingpost (
     pitchingpost_id BIGSERIAL PRIMARY KEY,
-    playerID varchar(10) NOT NULL,
-    yearID int NOT NULL,
-    round varchar(10) NOT NULL,
-    teamID varchar(3) DEFAULT NULL,
-    lgID varchar(2) DEFAULT NULL,
-    W int DEFAULT NULL,
-    L int DEFAULT NULL,
-    G int DEFAULT NULL,
-    GS int DEFAULT NULL,
-    CG int DEFAULT NULL,
-    SHO int DEFAULT NULL,
-    SV int DEFAULT NULL,
-    IPouts int DEFAULT NULL,
-    H int DEFAULT NULL,
-    ER int DEFAULT NULL,
-    HR int DEFAULT NULL,
-    BB int DEFAULT NULL,
-    SO int DEFAULT NULL,
-    BAOpp double precision DEFAULT NULL,
-    ERA double precision DEFAULT NULL,
-    IBB int DEFAULT NULL,
-    WP int DEFAULT NULL,
-    HBP int DEFAULT NULL,
-    BK int DEFAULT NULL,
-    BFP int DEFAULT NULL,
-    GF int DEFAULT NULL,
-    R int DEFAULT NULL,
-    SH int DEFAULT NULL,
-    SF int DEFAULT NULL,
-    GIDP int DEFAULT NULL,
-    UNIQUE(playerID, yearID, round)
+playerID varchar(30) NOT NULL,
+yearID int NOT NULL,
+round varchar(20) NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3),
+W int,
+L int,
+G int,
+GS int,
+CG int,
+SHO int,
+SV int,
+IPouts int,
+H int,
+ER int,
+HR int,
+BB int,
+SO int,
+BAOpp real,
+ERA real,
+IBB int,
+WP int,
+HBP int,
+BK int,
+BFP int,
+GF int,
+R int,
+SH int,
+SF int,
+GIDP int
 );
 
--- --------------------------------------------------------
--- Table: Salaries
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Salaries CASCADE;
-CREATE TABLE Salaries (
+CREATE INDEX idx_pitchingpost_playerID_yearID_round ON pitchingpost (playerID, yearID, round);
+
+DROP TABLE IF EXISTS salaries CASCADE;
+CREATE TABLE salaries (
     salaries_id BIGSERIAL PRIMARY KEY,
-    yearID int NOT NULL,
-    teamID varchar(3) NOT NULL,
-    lgID varchar(2) NOT NULL,
-    playerID varchar(10) NOT NULL,
-    salary double precision DEFAULT NULL,
-    UNIQUE(yearID, teamID, lgID, playerID)
+yearID int NOT NULL,
+teamID varchar(3) NOT NULL,
+lgID varchar(3) NOT NULL,
+playerID varchar(30) NOT NULL,
+salary bigint NOT NULL
 );
 
--- --------------------------------------------------------
--- Table: Schools
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Schools CASCADE;
-CREATE TABLE Schools (
+CREATE INDEX idx_salaries_yearID_teamID_playerID ON salaries (yearID, teamID, playerID);
+
+DROP TABLE IF EXISTS schools CASCADE;
+CREATE TABLE schools (
     schools_id BIGSERIAL PRIMARY KEY,
-    schoolID varchar(15) NOT NULL,
-    schoolName varchar(255) DEFAULT NULL,
-    schoolCity varchar(55) DEFAULT NULL,
-    schoolState varchar(55) DEFAULT NULL,
-    schoolNick varchar(55) DEFAULT NULL,
-    UNIQUE(schoolID)
+schoolID varchar(25) NOT NULL,
+name_full varchar(255) NOT NULL,
+city varchar(100) NOT NULL,
+state varchar(100),
+country varchar(100) NOT NULL
 );
 
--- --------------------------------------------------------
--- Table: SeriesPost
--- --------------------------------------------------------
-DROP TABLE IF EXISTS SeriesPost CASCADE;
-CREATE TABLE SeriesPost (
+CREATE INDEX idx_schools_schoolID ON schools (schoolID);
+
+DROP TABLE IF EXISTS seriespost CASCADE;
+CREATE TABLE seriespost (
     seriespost_id BIGSERIAL PRIMARY KEY,
-    yearID int NOT NULL,
-    round varchar(5) NOT NULL,
-    teamIDwinner varchar(3) DEFAULT NULL,
-    lgIDwinner varchar(2) DEFAULT NULL,
-    teamIDloser varchar(3) DEFAULT NULL,
-    lgIDloser varchar(2) DEFAULT NULL,
-    wins int DEFAULT NULL,
-    losses int DEFAULT NULL,
-    ties int DEFAULT NULL,
-    UNIQUE(yearID, round)
+yearID int NOT NULL,
+round varchar(50) NOT NULL,
+teamIDwinner varchar(3) NOT NULL,
+lgIDwinner varchar(3),
+teamIDloser varchar(3) NOT NULL,
+lgIDloser varchar(3),
+wins int,
+losses int,
+ties int
 );
 
--- --------------------------------------------------------
--- Table: Teams
--- --------------------------------------------------------
-DROP TABLE IF EXISTS Teams CASCADE;
-CREATE TABLE Teams (
+CREATE INDEX idx_seriespost_yearID_round ON seriespost (yearID, round);
+
+DROP TABLE IF EXISTS teams CASCADE;
+CREATE TABLE teams (
     teams_id BIGSERIAL PRIMARY KEY,
-    yearID int NOT NULL,
-    lgID varchar(2) NOT NULL,
-    teamID varchar(3) NOT NULL,
-    franchID varchar(3) DEFAULT NULL,
-    divID varchar(1) DEFAULT NULL,
-    Rank int DEFAULT NULL,
-    G int DEFAULT NULL,
-    Ghome int DEFAULT NULL,
-    W int DEFAULT NULL,
-    L int DEFAULT NULL,
-    DivWin varchar(1) DEFAULT NULL,
-    WCWin varchar(1) DEFAULT NULL,
-    LgWin varchar(1) DEFAULT NULL,
-    WSWin varchar(1) DEFAULT NULL,
-    R int DEFAULT NULL,
-    AB int DEFAULT NULL,
-    H int DEFAULT NULL,
-    H2B int DEFAULT NULL,
-    H3B int DEFAULT NULL,
-    HR int DEFAULT NULL,
-    BB int DEFAULT NULL,
-    SO int DEFAULT NULL,
-    SB int DEFAULT NULL,
-    CS int DEFAULT NULL,
-    HBP int DEFAULT NULL,
-    SF int DEFAULT NULL,
-    RA int DEFAULT NULL,
-    ER int DEFAULT NULL,
-    ERA double precision DEFAULT NULL,
-    CG int DEFAULT NULL,
-    SHO int DEFAULT NULL,
-    SV int DEFAULT NULL,
-    IPouts int DEFAULT NULL,
-    HA int DEFAULT NULL,
-    HRA int DEFAULT NULL,
-    BBA int DEFAULT NULL,
-    SOA int DEFAULT NULL,
-    E int DEFAULT NULL,
-    DP int DEFAULT NULL,
-    FP double precision DEFAULT NULL,
-    name varchar(50) DEFAULT NULL,
-    park varchar(255) DEFAULT NULL,
-    attendance int DEFAULT NULL,
-    BPF int DEFAULT NULL,
-    PPF int DEFAULT NULL,
-    teamIDBR varchar(3) DEFAULT NULL,
-    teamIDlahman45 varchar(3) DEFAULT NULL,
-    teamIDretro varchar(3) DEFAULT NULL,
-    UNIQUE(yearID, lgID, teamID)
+yearID int NOT NULL,
+lgID varchar(3) NOT NULL,
+teamID varchar(3) NOT NULL,
+franchID varchar(3),
+divID varchar(1),
+Rank int,
+G int,
+Ghome int,
+W int,
+L int,
+DivWin varchar(1),
+WCWin varchar(1),
+LgWin varchar(1),
+WSWin varchar(1),
+R int,
+AB int,
+H int,
+"2B" int,
+"3B" int,
+HR int,
+BB int,
+SO int,
+SB int,
+CS int,
+HBP int,
+SF int,
+RA int,
+ER int,
+ERA real,
+CG int,
+SHO int,
+SV int,
+IPouts int,
+HA int,
+HRA int,
+BBA int,
+SOA int,
+E int,
+DP int,
+FP real,
+name varchar(100),
+park varchar(255),
+attendance bigint,
+BPF int,
+PPF int,
+teamIDBR varchar(3),
+teamIDlahman45 varchar(3),
+teamIDretro varchar(3)
 );
 
--- --------------------------------------------------------
--- Table: TeamsFranchises
--- --------------------------------------------------------
-DROP TABLE IF EXISTS TeamsFranchises CASCADE;
-CREATE TABLE TeamsFranchises (
+CREATE INDEX idx_teams_yearID_lgID_teamID ON teams (yearID, lgID, teamID);
+
+DROP TABLE IF EXISTS teamsfranchises CASCADE;
+CREATE TABLE teamsfranchises (
     teamsfranchises_id BIGSERIAL PRIMARY KEY,
-    franchID varchar(3) NOT NULL,
-    franchName varchar(50) DEFAULT NULL,
-    active varchar(2) DEFAULT NULL,
-    NAassoc varchar(3) DEFAULT NULL,
-    UNIQUE(franchID)
+franchID varchar(3) NOT NULL,
+franchName varchar(50) NOT NULL,
+active varchar(3),
+NAassoc varchar(3)
 );
 
--- --------------------------------------------------------
--- Table: TeamsHalf
--- --------------------------------------------------------
-DROP TABLE IF EXISTS TeamsHalf CASCADE;
-CREATE TABLE TeamsHalf (
+CREATE INDEX idx_teamsfranchises_franchID ON teamsfranchises (franchID);
+
+DROP TABLE IF EXISTS teamshalf CASCADE;
+CREATE TABLE teamshalf (
     teamshalf_id BIGSERIAL PRIMARY KEY,
-    yearID int NOT NULL,
-    lgID varchar(2) NOT NULL,
-    teamID varchar(3) NOT NULL,
-    Half varchar(1) NOT NULL,
-    divID varchar(1) DEFAULT NULL,
-    DivWin varchar(1) DEFAULT NULL,
-    Rank int DEFAULT NULL,
-    G int DEFAULT NULL,
-    W int DEFAULT NULL,
-    L int DEFAULT NULL,
-    UNIQUE(yearID, teamID, lgID, Half)
+yearID int NOT NULL,
+lgID varchar(3) NOT NULL,
+teamID varchar(3) NOT NULL,
+Half int NOT NULL,
+divID varchar(1),
+DivWin varchar(1),
+Rank int,
+G int,
+W int,
+L int
 );
 
-END TRANSACTION;
+CREATE INDEX idx_teamshalf_yearID_lgID_teamID_Half ON teamshalf (yearID, lgID, teamID, Half);
+
+COMMIT;
